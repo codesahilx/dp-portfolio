@@ -30,6 +30,15 @@
   align-items: flex-start;
 }
 
+.eyebrow {
+  margin-bottom: var(--s-2);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .name {
   font-size: clamp(4rem, 10vw, 9rem);
   line-height: 0.9;
@@ -42,7 +51,7 @@
 
 .tagline {
   margin-top: var(--s-3);
-  font-size: clamp(0.95rem, 1.25vw, 1.0625rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
   line-height: 1.5;
   letter-spacing: 0.015em;
   color: var(--muted);
@@ -55,29 +64,46 @@
   margin-top: var(--s-4);
 }
 
-.workLink {
+.secondaryLink,
+.primaryLink {
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
   font-size: 0.875rem;
   letter-spacing: 0.02em;
-  padding-bottom: 6px;
+  white-space: nowrap;
+}
+
+.secondaryLink {
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   color: var(--text);
-  white-space: nowrap;
   transition: color 180ms ease, border-color 180ms ease;
 }
 
-.workLink span {
+.primaryLink {
+  padding: 12px 16px;
+  background: var(--text);
+  color: var(--bg);
+  transition: background-color 180ms ease;
+}
+
+.secondaryLink span,
+.primaryLink span {
   transition: transform 180ms ease;
 }
 
-.workLink:hover {
+.secondaryLink:hover {
   color: var(--accent);
   border-color: var(--accent);
 }
 
-.workLink:hover span {
+.primaryLink:hover {
+  background: var(--accent);
+}
+
+.secondaryLink:hover span,
+.primaryLink:hover span {
   transform: translateX(4px);
 }
 

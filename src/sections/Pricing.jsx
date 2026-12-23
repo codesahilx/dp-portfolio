@@ -8,6 +8,10 @@ export default function Pricing() {
         <h2 id="pricing-heading" className={styles.title}>Pricing</h2>
       </div>
 
+      <p className={styles.intro}>
+        For event details and availability, get in touch.
+      </p>
+
       <ul className={styles.rows}>
         {site.services.map((service) => (
           <li key={service.name} className={styles.row}>
@@ -16,6 +20,15 @@ export default function Pricing() {
           </li>
         ))}
       </ul>
+
+      <a
+        href={site.contact.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.enquiryLink}
+      >
+        Ask about your date <span aria-hidden="true">→</span>
+      </a>
     </section>
   );
 }

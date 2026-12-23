@@ -1,43 +1,20 @@
-import { useState } from 'react';
 import { site, hasInstagram } from '../data/site';
 import styles from './Contact.module.css';
 
-const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-
 export default function Contact() {
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
-  const [errorMessage, setErrorMessage] = useState('');
-
-  async function handleSubmit(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    if (!site.web3formsAccessKey) {
-      setStatus('error');
-      setErrorMessage('Please reach out on WhatsApp or email instead.');
-      return;
-    }
-
     const form = e.currentTarget;
     const data = new FormData(form);
-    data.append('access_key', site.web3formsAccessKey);
-    data.append('subject', `Enquiry for ${site.name}`);
+    const body = [
+      `Name: ${data.get('name')}`,
+      `Email: ${data.get('email')}`,
+      '',
+      String(data.get('message') || ''),
+    ].join('\n');
+    const subject = `Photography enquiry — ${site.name}`;
 
-    setStatus('sending');
-    setErrorMessage('');
-
-    try {
-      const response = await fetch(FORM_ENDPOINT, { method: 'POST', body: data });
-      const result = await response.json();
-      if (response.ok && result.success) {
-        form.reset();
-        setStatus('sent');
-      } else {
-        setStatus('error');
-        setErrorMessage(result.message || 'Could not send your message. Please try WhatsApp or email.');
-      }
-    } catch {
-      setStatus('error');
-      setErrorMessage('Could not send your message. Please try WhatsApp or email.');
-    }
+    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   return (
@@ -54,7 +31,7 @@ export default function Contact() {
             rel="noopener noreferrer"
             className={styles.whatsapp}
           >
-            WhatsApp <span aria-hidden="true">→</span>
+            Message on WhatsApp <span aria-hidden="true">→</span>
           </a>
           <a href={`mailto:${site.contact.email}`} className={styles.item}>
             {site.contact.email}
@@ -68,29 +45,39 @@ export default function Contact() {
           <span className={styles.item}>{site.address}</span>
         </div>
 
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} onSubmit={handleSubmit} aria-describedby="email-form-note">
+          <p className={styles.formNote} id="email-form-note">
+            Share a few details and your email app will open with a message draft.
+          </p>
+
           <label className={styles.field}>
             <span>Name</span>
-            <input name="name" type="text" required autoComplete="name" />
+            <input name="name" type="text" placeholder="Your name" required autoComplete="name" />
           </label>
 
           <label className={styles.field}>
             <span>Email</span>
-            <input name="email" type="email" required autoComplete="email" />
+            <input
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+              autoComplete="email"
+              spellCheck={false}
+            />
           </label>
 
           <label className={styles.field}>
             <span>Message</span>
-            <textarea name="message" rows="4" required />
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="Tell Dinesh what you have in mind…"
+              required
+            />
           </label>
 
-          <div className={styles.actions}>
-            <button type="submit" className={styles.submit} disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Send enquiry'}
-            </button>
-            {status === 'sent' && <p className={styles.sent} role="status">Message sent.</p>}
-            {status === 'error' && <p className={styles.error} role="alert">{errorMessage}</p>}
-          </div>
+          <button type="submit" className={styles.submit}>Open email draft</button>
         </form>
       </div>
     </section>

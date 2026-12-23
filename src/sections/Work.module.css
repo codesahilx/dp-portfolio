@@ -18,6 +18,11 @@
   letter-spacing: -0.02em;
 }
 
+.intro {
+  margin-bottom: var(--s-3);
+  color: var(--muted);
+}
+
 .filters {
   display: flex;
   align-items: baseline;
@@ -75,11 +80,12 @@
   width: 100%;
   height: auto;
   display: block;
-  transition: opacity 220ms ease;
+  transition: opacity 220ms ease, transform 280ms ease;
 }
 
 .trigger:hover .image {
-  opacity: 0.88;
+  opacity: 0.94;
+  transform: scale(1.025);
 }
 
 .caption {

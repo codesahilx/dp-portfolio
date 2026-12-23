@@ -45,6 +45,11 @@ export default function Header() {
             </a>
           ))}
         </nav>
+
+        <a href="#contact" className={styles.contactLink}>
+          Enquire
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </header>
   );

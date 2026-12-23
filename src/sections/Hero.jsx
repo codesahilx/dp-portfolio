@@ -11,22 +11,23 @@ export default function Hero() {
       <div className={`container ${styles.heroInner}`}>
         <div className={styles.introText}>
           <div className={styles.nameBlock}>
+            <p className={styles.eyebrow}>Malad East · Mumbai</p>
             <h1 className={styles.name}>
               <span>{firstName}</span>
               <span>{lastName}</span>
             </h1>
             <p className={styles.tagline}>{site.tagline}</p>
             <div className={styles.links}>
-              <a href="#work" className={styles.workLink}>
+              <a href="#work" className={styles.secondaryLink}>
                 View work <span className="arrow" aria-hidden="true">→</span>
               </a>
               <a
                 href={site.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.workLink}
+                className={styles.primaryLink}
               >
-                WhatsApp <span className="arrow" aria-hidden="true">→</span>
+                Enquire on WhatsApp <span className="arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </div>

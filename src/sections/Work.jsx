@@ -20,8 +20,14 @@ export default function Work() {
     <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
       <div className={styles.sectionHead}>
         <h2 id="work-heading" className={styles.title}>Work</h2>
-        <span className="section-label">01 — {String(shown.length).padStart(2, '0')}</span>
+        <span className="section-label">
+          {String(filtered.length).padStart(2, '0')} photographs
+        </span>
       </div>
+
+      <p className={styles.intro}>
+        A selection of traditional and candid photographs.
+      </p>
 
       <div className={styles.filters} role="group" aria-label="Filter photographs by category">
         {categories.map((cat) => {
@@ -42,7 +48,9 @@ export default function Work() {
             </button>
           );
         })}
-        <span className={styles.count}>{String(shown.length).padStart(2, '0')}</span>
+        <span className={styles.count}>
+          {String(shown.length).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+        </span>
       </div>
 
       <div className={styles.grid}>
@@ -75,7 +83,7 @@ export default function Work() {
             className="text-link"
             onClick={() => setVisibleCount((count) => count + VISIBLE_STEP)}
           >
-            Show more <span className="arrow" aria-hidden="true">→</span>
+            Load more photos <span className="arrow" aria-hidden="true">→</span>
           </button>
         </div>
       )}

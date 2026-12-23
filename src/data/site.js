@@ -6,7 +6,7 @@ export const site = {
   fullName: 'Dinesh Ramdas Parab',
 
   // Short line shown in the hero under the name.
-  tagline: 'Traditional and Candid Photography · Malad East, Mumbai',
+  tagline: 'Traditional and candid photography',
 
   // Location / base city.
   location: 'Malad East, Mumbai',
@@ -17,14 +17,14 @@ export const site = {
 
   // Short, factual About copy (no invented experience or claims).
   about: [
-    'Dinesh Ramdas Parab — Traditional and Candid Photography, based in Malad East, Mumbai.',
-    'Works with his own Canon EOS R6, RF and EF lenses, and Godox lighting setup.',
+    'Dinesh Ramdas Parab is a photographer based in Malad East, Mumbai, working in traditional and candid photography.',
+    'His kit includes a Canon EOS R6, RF and EF lenses, and Godox lighting.',
   ],
 
   // Pricing rows
   services: [
-    { name: 'Traditional Photography', price: '₹5,000/-' },
-    { name: 'Candid Photography', price: '₹8,000/-' },
+    { name: 'Traditional Photography', price: '₹5,000' },
+    { name: 'Candid Photography', price: '₹8,000' },
   ],
 
   contact: {
@@ -36,9 +36,6 @@ export const site = {
     // Instagram handle/URL. Leave empty to hide Instagram links on the site.
     instagram: 'https://www.instagram.com/dineshparab99/',
   },
-
-  // Web3Forms access key — paste key from https://web3forms.com to enable the form
-  web3formsAccessKey: '',
 
   defaultOgImage: '/og-image.jpg',
 };

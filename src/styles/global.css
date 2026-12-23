@@ -7,7 +7,7 @@
   --text: #1E1D1B;
   --muted: #5F5C57;
   --line: #D8D3CC;
-  --accent: #7A6E62; /* muted stone — retune after photos */
+  --accent: #805748;
 
   --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -83,6 +83,7 @@ button {
   margin: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 p, h1, h2, h3, h4, h5, h6, figure, blockquote, ul, ol {
@@ -99,6 +100,7 @@ h1, h2, h3 {
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
 p {
@@ -122,10 +124,26 @@ small {
   border: 0;
 }
 
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  transform: translateY(calc(-100% - 16px));
+  background: var(--text);
+  color: var(--bg);
+  padding: 10px 14px;
+  transition: transform 180ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* Focus */
 :focus-visible {
-  outline: 1.5px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 /* Selection */

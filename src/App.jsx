@@ -9,7 +9,7 @@ import Contact from './sections/Contact';
 export default function App() {
   return (
     <div id="top">
-      <a href="#main" className="sr-only">Skip to content</a>
+      <a href="#main" className="skip-link">Skip to content</a>
       <Header />
       <main id="main">
         <Hero />

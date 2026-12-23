@@ -3,7 +3,31 @@
   padding-block: var(--s-3);
 }
 
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
 .footer small {
   font-size: 0.78rem;
   color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  font-size: 0.8rem;
+}
+
+.links a {
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+.links a:hover {
+  color: var(--text);
 }
