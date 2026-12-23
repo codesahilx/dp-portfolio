@@ -1,0 +1,141 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.sectionHead {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  column-gap: var(--s-6);
+  align-items: start;
+}
+
+.direct {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-2);
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  background: var(--text);
+  color: var(--bg);
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  margin-bottom: var(--s-2);
+  transition: background 180ms ease;
+}
+
+.whatsapp:hover {
+  background: var(--accent);
+}
+
+.item {
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: color 180ms ease;
+}
+
+a.item:hover {
+  color: var(--text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.field > span {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: var(--s-1) 0;
+  border-radius: 0;
+  width: 100%;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-2);
+}
+
+.submit {
+  background: var(--text);
+  color: var(--bg);
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  transition: background 180ms ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sent,
+.error {
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.sent {
+  color: var(--accent);
+}
+
+.error {
+  color: var(--text);
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-5);
+  }
+}

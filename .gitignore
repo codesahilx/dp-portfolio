@@ -1,0 +1,18 @@
+﻿# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Originals (keep unoptimized/source photos out of the repo)
+/originals/
+
+# Local env
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vercel

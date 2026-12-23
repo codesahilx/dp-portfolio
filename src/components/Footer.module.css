@@ -1,0 +1,9 @@
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--s-3);
+}
+
+.footer small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}

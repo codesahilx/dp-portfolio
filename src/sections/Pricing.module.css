@@ -1,0 +1,33 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.sectionHead {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-3);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.rows {
+  max-width: 680px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  font-size: 0.95rem;
+  padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.price {
+  color: var(--muted);
+}

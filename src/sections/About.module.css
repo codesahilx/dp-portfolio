@@ -1,0 +1,89 @@
+.section {
+  padding-block: var(--section-pad);
+}
+
+.sectionHead {
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-4);
+}
+
+.title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Short story + Gear side by side (no photo) */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: var(--s-6);
+  align-items: start;
+}
+
+.story {
+  max-width: 48ch;
+}
+
+.line {
+  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  line-height: 1.65;
+}
+
+.line + .line {
+  margin-top: var(--s-2);
+}
+
+.gearTitle {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.gearNote {
+  margin-top: var(--s-1);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.gearList {
+  margin-top: var(--s-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.gearRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--s-1) var(--s-3);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+.gearLabel {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.gearItems {
+  color: var(--text);
+}
+
+@media (max-width: 800px) {
+  .columns {
+    grid-template-columns: 1fr;
+    row-gap: var(--s-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .gearRow {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
