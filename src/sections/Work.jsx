@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { galleryPhotos, categories } from '../data/photos';
+import { galleryPhotos } from '../data/photos';
 import PhotoImage from '../components/PhotoImage';
 import Lightbox from '../components/Lightbox';
 import styles from './Work.module.css';
@@ -7,21 +7,17 @@ import styles from './Work.module.css';
 const VISIBLE_STEP = 9;
 
 export default function Work() {
-  const [category, setCategory] = useState('All');
   const [visibleCount, setVisibleCount] = useState(VISIBLE_STEP);
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
-  const filtered = category === 'All'
-    ? galleryPhotos
-    : galleryPhotos.filter((p) => p.category === category);
-  const shown = filtered.slice(0, visibleCount);
+  const shown = galleryPhotos.slice(0, visibleCount);
 
   return (
     <section id="work" className={`container ${styles.section}`} aria-labelledby="work-heading">
       <div className={styles.sectionHead}>
         <h2 id="work-heading" className={styles.title}>Work</h2>
         <span className="section-label">
-          {String(filtered.length).padStart(2, '0')} photographs
+          {String(galleryPhotos.length).padStart(2, '0')} photographs
         </span>
       </div>
 
@@ -29,27 +25,20 @@ export default function Work() {
         A selection of traditional and candid photographs.
       </p>
 
-      <div className={styles.filters} role="group" aria-label="Filter photographs by category">
-        {categories.map((cat) => {
-          const active = cat === category;
-          return (
-            <button
-              key={cat}
-              type="button"
-              className={`${styles.filter} ${active ? styles.active : ''}`}
-              aria-pressed={active}
-              onClick={() => {
-                setCategory(cat);
-                setVisibleCount(VISIBLE_STEP);
-                setLightboxIndex(null);
-              }}
-            >
-              {cat}
-            </button>
-          );
-        })}
+      <div className={styles.filters} role="group" aria-label="Show all photographs">
+        <button
+          type="button"
+          className={`${styles.filter} ${styles.active}`}
+          aria-pressed="true"
+          onClick={() => {
+            setVisibleCount(VISIBLE_STEP);
+            setLightboxIndex(null);
+          }}
+        >
+          All
+        </button>
         <span className={styles.count}>
-          {String(shown.length).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+          {String(shown.length).padStart(2, '0')} / {String(galleryPhotos.length).padStart(2, '0')}
         </span>
       </div>
 
@@ -76,7 +65,7 @@ export default function Work() {
         ))}
       </div>
 
-      {filtered.length > shown.length && (
+      {galleryPhotos.length > shown.length && (
         <div className={styles.more}>
           <button
             type="button"

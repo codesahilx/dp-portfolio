@@ -2,8 +2,66 @@
 // Real photos imported from C:/Users/ghadi/Desktop/dp-photos into gitignored /originals.
 // Optimized WebP/AVIF (EXIF/GPS stripped) live in /public/photos.
 //
-// Working category split: 1-10 = Traditional, 11-20 = Candid (adjust after visual review).
 // Titles and alt text are neutral; location is left blank rather than guessed.
+
+const additionalPhotos = [
+  ['photo-21', 1368, 912],
+  ['photo-22', 1368, 912],
+  ['photo-23', 912, 1368],
+  ['photo-24', 912, 1368],
+  ['photo-25', 912, 1368],
+  ['photo-26', 912, 1368],
+  ['photo-27', 912, 1368],
+  ['photo-28', 912, 1368],
+  ['photo-29', 912, 1368],
+  ['photo-30', 1368, 912],
+  ['photo-31', 912, 1368],
+  ['photo-32', 912, 1368],
+  ['photo-33', 912, 1368],
+  ['photo-34', 912, 1368],
+  ['photo-35', 912, 1368],
+  ['photo-36', 912, 1368],
+  ['photo-37', 912, 1368],
+  ['photo-38', 912, 1368],
+  ['photo-39', 912, 1368],
+  ['photo-40', 1160, 1600],
+  ['photo-41', 1368, 912],
+  ['photo-42', 912, 1368],
+  ['photo-43', 912, 1368],
+  ['photo-44', 912, 1368],
+  ['photo-45', 912, 1368],
+  ['photo-46', 853, 1280],
+  ['photo-47', 912, 1368],
+  ['photo-48', 1206, 1598],
+  ['photo-49', 1142, 1599],
+  ['photo-50', 912, 1368],
+  ['photo-51', 912, 1368],
+  ['photo-52', 912, 1368],
+  ['photo-53', 912, 1368],
+  ['photo-54', 912, 1368],
+  ['photo-55', 912, 1368],
+  ['photo-56', 1600, 1266],
+  ['photo-57', 912, 1368],
+  ['photo-58', 1368, 912],
+  ['photo-59', 912, 1368],
+  ['photo-60', 1368, 912],
+  ['photo-61', 912, 1368],
+  ['photo-62', 912, 1368],
+  ['photo-63', 912, 1368],
+  ['photo-64', 912, 1333],
+].map(([id, width, height]) => {
+  const title = `Photograph ${Number(id.slice(6))}`;
+  return {
+    id,
+    file: `${id}-${width}.webp`,
+    title,
+    location: '',
+    alt: `${title} from Dinesh Parab portfolio`,
+    width,
+    height,
+    featured: true,
+  };
+});
 
 export const photos = [
   {
@@ -226,6 +284,7 @@ export const photos = [
     height: 1280,
     featured: true,
   },
+  ...additionalPhotos,
   {
     // Dinesh's portrait — imported from originals/about-portrait.jpeg
     id: 'about-portrait',
@@ -245,7 +304,6 @@ export const photos = [
 export const heroPhoto = photos.find((p) => p.hero) ?? photos[0];
 export const galleryPhotos = photos.filter((p) => !p.about);
 export const aboutPortrait = photos.find((p) => p.about);
-export const categories = ['All', 'Traditional', 'Candid'];
 
 // Builds responsive srcSet paths for optimized images produced by `npm run optimize:images`.
 // Output naming: public/photos/<id>-<width>.webp and <id>-<width>.avif
